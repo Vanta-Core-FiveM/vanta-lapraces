@@ -1,3 +1,4 @@
+-- Race tracks (created automatically on start). checkpoints and records are JSON written by the server.
 CREATE TABLE IF NOT EXISTS `lapraces` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(50) DEFAULT NULL,
@@ -6,5 +7,6 @@ CREATE TABLE IF NOT EXISTS `lapraces` (
   `creator` varchar(50) DEFAULT NULL,
   `distance` int(11) DEFAULT NULL,
   `raceid` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4;
+  PRIMARY KEY (`id`),
+  KEY `raceid` (`raceid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

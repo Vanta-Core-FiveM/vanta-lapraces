@@ -1,0 +1,41 @@
+/* vanta-lapraces: the editor and race HUDs, and the races page. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: var(--v-font); color: var(--v-text); }
+.is-hidden { display: none !important; }
+button, input { font-family: inherit; }
+
+/* ── HUDs: bottom left, above the minimap ── */
+.hud { position: fixed; left: 1.6vw; bottom: 28vh; width: 250px; padding: 12px 14px; border-radius: var(--v-radius); background: rgba(10, 11, 15, 0.86); box-shadow: 0 0 0 1px var(--v-border), var(--v-shadow); animation: pop 0.2s var(--v-ease) both; }
+.hud h4 { margin: 0 0 8px; font: 700 14px/1.2 var(--v-font); }
+.hud__row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--v-text-2); padding: 2px 0; }
+.hud__row strong { color: var(--v-text); font-variant-numeric: tabular-nums; }
+.hud__keys { display: grid; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--v-border); font-size: 12px; color: var(--v-text-2); }
+.hud__keys kbd { display: inline-block; min-width: 18px; margin-right: 6px; padding: 1px 5px; border-radius: 5px; text-align: center; background: rgba(255, 255, 255, 0.1); color: var(--v-text); font: 650 11px var(--v-font); }
+.hud__big { font: 750 22px/1.1 var(--v-mono); font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+
+/* ── page ── */
+.page { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.35); }
+.page__card { width: 560px; max-width: calc(100vw - 32px); max-height: 82vh; display: flex; flex-direction: column; padding: 18px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.page__head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.page__head h2 { margin: 2px 0 0; }
+.page__close { width: 28px; height: 28px; border: 0; border-radius: 8px; cursor: pointer; color: var(--v-text-2); background: rgba(255, 255, 255, 0.06); font: 700 15px/1 var(--v-font); }
+.page__close:hover { color: var(--v-text); background: rgba(255, 255, 255, 0.12); }
+.page__create { display: flex; gap: 8px; margin-bottom: 12px; }
+.page__create .v-input { flex: 1; }
+.page__list { display: grid; gap: 8px; overflow: auto; padding-right: 2px; }
+.page__empty { color: var(--v-text-3); font-size: 13px; margin: 8px 0; }
+.page__msg { margin: 10px 0 0; padding: 8px 10px; border-radius: 9px; font-size: 13px; color: var(--v-danger); background: color-mix(in oklab, var(--v-danger) 12%, transparent); }
+
+.track { padding: 12px; border-radius: 12px; background: var(--v-surface); box-shadow: inset 0 0 0 1px var(--v-border); }
+.track__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.track__top strong { font-size: 14.5px; }
+.track__meta { font-size: 12px; color: var(--v-text-3); margin-top: 3px; }
+.track__lobby { margin-top: 8px; font-size: 12.5px; color: var(--v-text-2); }
+.track__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.track__actions .v-btn { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.track__setup { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 10px; }
+.track__setup .v-field { width: 110px; }
+.track details { margin-top: 8px; font-size: 12.5px; color: var(--v-text-2); }
+.track summary { cursor: pointer; color: var(--v-text-3); }
+.track ol { margin: 6px 0 0; padding-left: 20px; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }

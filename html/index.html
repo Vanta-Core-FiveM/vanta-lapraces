@@ -1,35 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QB Lapraces</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
+<meta charset="utf-8">
+<title>vanta-lapraces</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="races.css">
 </head>
-    <body>
-        <div class="container">
-            <div class="ui">
-                <div class="editor">
-                    <span id="editor-racename">Race: Test Race</span>
-                    <span id="editor-checkpoints">Checkpoints: 1 / ?</span>
-                    <span id="editor-keys-add"><span style="color: rgb(0, 201, 0);">7</span> - Add Checkpoint</span>
-                    <span id="editor-keys-tiredistance"></span>
-                    <span id="editor-keys-delete"></span>
-                    <span id="editor-keys-cancel"><span style="color: rgb(255, 43, 43);">9</span> - Cancel Editor</span>
-                    <span id="editor-keys-save"><span style="color: rgb(0, 201, 0);">K</span> - Save Race</span>
-                </div>
+<body class="v-root">
+    <!-- Track editor HUD -->
+    <div class="hud is-hidden" id="editor"></div>
 
-                <div class="race">
-                    <span id="race-racename">Race: Test Race</span>
-                    <span id="race-checkpoints">Checkpoints: 1 / 1</span>
-                    <span id="race-lap">Lap: 1 / 1</span>
-                    <span id="race-time">Current Lap: </span>
-                    <span id="race-besttime">Best Lap: </span>
-                    <span id="race-totaltime">Total Time: </span>
-                </div>
-            </div>
+    <!-- Race HUD -->
+    <div class="hud is-hidden" id="race"></div>
+
+    <!-- Races page (/races) -->
+    <div class="page is-hidden" id="page">
+        <div class="v-panel page__card">
+            <header class="page__head">
+                <div><small class="v-eyebrow">Street racing</small><h2 class="v-title">Races</h2></div>
+                <button type="button" class="page__close" data-close title="Close">&times;</button>
+            </header>
+            <form class="page__create is-hidden" id="create" autocomplete="off">
+                <input class="v-input" id="trackName" maxlength="30" placeholder="New track name">
+                <button type="submit" class="v-btn v-btn--primary">Create track</button>
+            </form>
+            <div class="page__list" id="tracks"></div>
+            <p class="page__msg is-hidden" id="msg"></p>
         </div>
-    </body>
-    <script src="./script.js"></script>
+    </div>
+
+    <script src="app.js"></script>
+</body>
 </html>

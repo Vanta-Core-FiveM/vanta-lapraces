@@ -1,23 +1,37 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'Allows players to create vehicle races to compete in for money'
-version '1.5.0'
+name 'vanta-lapraces'
+author 'Vanta Core (based on qb-lapraces by Kakarot)'
+description 'Street races for Vanta Core: tracks recorded and races run by the server, entry fees and prizes, checked lap times'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-lapraces'
 
-shared_script 'config.lua'
-client_script 'client.lua'
+-- Resources that use qb-lapraces's names (qb-phone's racing app) keep working.
+provide 'qb-lapraces'
+
+shared_scripts {
+    '@vanta-core/shared/locale.lua',
+    'locales/en.lua',
+    'config.lua',
+}
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'server.lua'
+    'server/main.lua',
 }
+client_script 'client/main.lua'
 
 ui_page 'html/index.html'
 
 files {
-    'html/*.html',
-    'html/*.css',
-    'html/*.js',
-    'html/img/*'
+    'html/index.html',
+    'html/vanta.css',
+    'html/races.css',
+    'html/app.js',
+}
+
+dependencies {
+    'vanta-core',
+    'oxmysql',
 }
